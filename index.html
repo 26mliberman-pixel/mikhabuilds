@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Set up an AI to run your business — Mikha · AI Operator</title>
+<meta name="description" content="I'm 18 and I run my whole business stack on Claude AI. I'll set up your own AI — trained on your business, doing the repetitive typing — delivered in 48 hours. From $95. Refund if it doesn't save you time in week one." />
+<meta name="theme-color" content="#0a0b0d" />
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="I'll set up an AI to run your small business — from $95" />
+<meta property="og:description" content="Your own Claude AI, trained on your business, doing the quotes/emails/posts/follow-ups for you. Delivered in 48 hours. Refund if it doesn't save you time in week one." />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-soft:#101216;
+    --card:#13161b;
+    --card-2:#171b21;
+    --line:#23282f;
+    --line-soft:#1b1f25;
+    --text:#eef1f4;
+    --muted:#9aa3ad;
+    --muted-2:#6c757f;
+    --accent:#3ddc84;       /* operator green */
+    --accent-deep:#1faf63;
+    --accent-glow:rgba(61,220,132,.18);
+    --amber:#ffb454;
+    --radius:16px;
+    --maxw:680px;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* subtle operator grid backdrop */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(61,220,132,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,220,132,.035) 1px, transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+    opacity:.6;
+  }
+  .wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 20px;}
+
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:var(--mono);}
+  .accent{color:var(--accent);}
+  .amber{color:var(--amber);}
+
+  /* ---------- top bar ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(10,11,13,.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .bar{display:flex; align-items:center; justify-content:space-between; height:56px;}
+  .brand{display:flex; align-items:center; gap:9px; font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:.02em;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent-glow);animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.5)}70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+  .bar .nav-cta{font-size:13.5px; font-weight:600; padding:7px 14px; border:1px solid var(--line); border-radius:999px; color:var(--text); transition:.18s;}
+  .bar .nav-cta:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:54px 0 40px; text-align:left;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:12.5px; color:var(--accent);
+    background:var(--accent-glow); border:1px solid rgba(61,220,132,.25);
+    padding:6px 12px; border-radius:999px; margin-bottom:22px; letter-spacing:.01em;
+  }
+  h1{
+    font-size:clamp(31px, 8.4vw, 46px);
+    line-height:1.07; letter-spacing:-.02em; font-weight:800;
+    margin-bottom:18px;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,var(--accent),#9af7c1 55%,var(--accent));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{font-size:18px; color:var(--muted); max-width:560px; margin-bottom:14px;}
+  .sub strong{color:var(--text); font-weight:600;}
+  .guarantee{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; color:var(--text); font-weight:500;
+    margin:6px 0 26px;
+  }
+  .guarantee .chk{color:var(--accent); font-weight:700;}
+
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    font-weight:700; font-size:16px; padding:15px 24px; border-radius:12px;
+    cursor:pointer; transition:.18s transform, .18s box-shadow, .18s background; border:1px solid transparent;
+    width:auto;
+  }
+  .btn-primary{
+    background:linear-gradient(180deg,var(--accent),var(--accent-deep));
+    color:#04130b; box-shadow:0 8px 30px -10px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 38px -10px rgba(61,220,132,.45);}
+  .btn-ghost{background:transparent; color:var(--text); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--muted);}
+  .btn-block{width:100%;}
+
+  .receipts{
+    margin-top:34px; display:flex; gap:18px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:12.5px; color:var(--muted-2);
+  }
+  .receipts span{display:inline-flex; align-items:center; gap:7px;}
+  .receipts b{color:var(--text); font-weight:500;}
+
+  /* ---------- terminal proof card ---------- */
+  .term{
+    margin:34px 0 8px; background:var(--bg-soft); border:1px solid var(--line);
+    border-radius:14px; overflow:hidden; box-shadow:0 24px 60px -30px rgba(0,0,0,.8);
+  }
+  .term-bar{display:flex; align-items:center; gap:7px; padding:11px 14px; border-bottom:1px solid var(--line-soft); background:#0d0f12;}
+  .term-bar i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+  .term-bar .r{background:#ff5f57;}.term-bar .y{background:#febc2e;}.term-bar .g{background:#28c840;}
+  .term-bar span{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--muted-2);}
+  .term-body{padding:16px 16px 18px; font-family:var(--mono); font-size:13px; line-height:1.85;}
+  .term-body .c{color:var(--muted-2);}
+  .term-body .p{color:var(--accent);}
+  .term-body .o{color:var(--text);}
+
+  /* ---------- sections ---------- */
+  section{padding:46px 0;}
+  .sec-label{font-family:var(--mono); font-size:12.5px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px;}
+  h2{font-size:clamp(24px,6.4vw,30px); line-height:1.15; letter-spacing:-.015em; font-weight:800; margin-bottom:14px;}
+  h2 + .lead{color:var(--muted); font-size:17px; max-width:560px; margin-bottom:8px;}
+  .divider{height:1px; background:linear-gradient(90deg,transparent,var(--line),transparent);}
+
+  /* problem */
+  .problem p{color:var(--muted); font-size:17.5px;}
+  .problem strong{color:var(--text);}
+  .problem .punch{color:var(--text); font-weight:600; font-size:19px; margin-top:14px;}
+
+  /* what you get */
+  .gets{display:grid; gap:12px; margin-top:8px;}
+  .get{
+    display:flex; gap:13px; align-items:flex-start;
+    background:var(--card); border:1px solid var(--line-soft); border-radius:13px; padding:16px 16px;
+  }
+  .get .ic{
+    flex:none; width:34px;height:34px;border-radius:9px;
+    background:var(--accent-glow); border:1px solid rgba(61,220,132,.22);
+    display:grid; place-items:center; color:var(--accent); font-size:17px;
+  }
+  .get h4{font-size:16px; font-weight:700; margin-bottom:3px;}
+  .get p{font-size:14.5px; color:var(--muted);}
+
+  /* pricing */
+  .tiers{display:grid; gap:16px; margin-top:8px;}
+  .tier{
+    position:relative; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:22px 20px;
+  }
+  .tier.feat{border-color:rgba(61,220,132,.55); background:linear-gradient(180deg,rgba(61,220,132,.06),var(--card) 38%); box-shadow:0 20px 50px -28px var(--accent-glow);}
+  .tier .tag{position:absolute; top:-11px; left:20px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.04em; background:var(--accent); color:#04130b; padding:4px 10px; border-radius:999px;}
+  .tier .tname{font-family:var(--mono); font-size:13px; color:var(--muted); letter-spacing:.03em; text-transform:uppercase;}
+  .tier .price{font-size:38px; font-weight:800; letter-spacing:-.02em; margin:4px 0 2px;}
+  .tier .price small{font-size:15px; font-weight:600; color:var(--muted-2);}
+  .tier .deliv{font-size:13.5px; color:var(--accent); font-family:var(--mono); margin-bottom:14px;}
+  .tier ul{list-style:none; display:grid; gap:9px; margin-bottom:18px;}
+  .tier li{display:flex; gap:10px; align-items:flex-start; font-size:14.5px; color:var(--text);}
+  .tier li::before{content:"✓"; color:var(--accent); font-weight:700; flex:none;}
+  .tier li.off{color:var(--muted-2);}
+  .tier li.off::before{content:"—"; color:var(--muted-2);}
+  .pricing-note{font-family:var(--mono); font-size:12.5px; color:var(--muted-2); margin-top:16px; text-align:center;}
+
+  /* how it works */
+  .steps{display:grid; gap:14px; margin-top:8px; counter-reset:s;}
+  .step{display:flex; gap:15px; align-items:flex-start; background:var(--card); border:1px solid var(--line-soft); border-radius:13px; padding:17px 17px;}
+  .step .n{flex:none; counter-increment:s; width:32px;height:32px;border-radius:50%; border:1px solid var(--accent); color:var(--accent); font-family:var(--mono); font-weight:700; display:grid; place-items:center;}
+  .step .n::before{content:counter(s);}
+  .step h4{font-size:16.5px; font-weight:700; margin-bottom:2px;}
+  .step p{font-size:14.5px; color:var(--muted);}
+
+  /* founder note */
+  .founder{background:var(--card-2); border:1px solid var(--line); border-radius:var(--radius); padding:24px 22px;}
+  .founder .who{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .founder .av{width:44px;height:44px;border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-deep)); display:grid; place-items:center; font-family:var(--mono); font-weight:700; color:#04130b; font-size:17px;}
+  .founder .who b{font-size:15.5px;}
+  .founder .who span{display:block; font-size:13px; color:var(--muted); font-family:var(--mono);}
+  .founder p{color:var(--muted); font-size:16px; margin-bottom:12px;}
+  .founder p strong{color:var(--text); font-weight:600;}
+
+  /* faq */
+  details{border:1px solid var(--line-soft); border-radius:12px; background:var(--card); margin-bottom:10px; overflow:hidden;}
+  details[open]{border-color:var(--line);}
+  summary{cursor:pointer; padding:16px 18px; font-weight:600; font-size:15.5px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px;}
+  summary::-webkit-details-marker{display:none;}
+  summary .pm{color:var(--accent); font-family:var(--mono); font-weight:700; transition:.2s;}
+  details[open] summary .pm{transform:rotate(45deg);}
+  details .a{padding:0 18px 17px; color:var(--muted); font-size:15px;}
+
+  /* final cta */
+  .final{
+    text-align:center; background:linear-gradient(180deg,var(--card),var(--bg-soft));
+    border:1px solid var(--line); border-radius:20px; padding:38px 22px; margin:8px 0 0;
+  }
+  .final h2{margin-bottom:10px;}
+  .final p{color:var(--muted); max-width:440px; margin:0 auto 24px; font-size:16.5px;}
+  .final .cta-row{justify-content:center;}
+  .final .free{font-family:var(--mono); font-size:13px; color:var(--accent); margin-top:18px;}
+
+  footer{padding:34px 0 46px; text-align:center; color:var(--muted-2); font-size:13px;}
+  footer .mono{font-size:12.5px;}
+  footer a{color:var(--muted); border-bottom:1px solid var(--line);}
+
+  /* sticky mobile CTA */
+  .sticky{
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(10,11,13,0),rgba(10,11,13,.94) 28%);
+    display:none;
+  }
+  .sticky .btn{box-shadow:0 10px 30px -8px rgba(61,220,132,.5);}
+  @media (max-width:640px){
+    .sticky{display:block;}
+    body{padding-bottom:70px;}
+    .cta-row .btn{flex:1 1 auto;}
+    .receipts{gap:12px 16px;}
+  }
+  @media (min-width:560px){
+    .tiers{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span class="dot"></span> MIKHA<span class="accent">·</span>AI&nbsp;OPERATOR</div>
+    <a class="nav-cta" href="#start">Start →</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">// 18 y/o. I gave an AI control of my business.</span>
+    <h1>Now I'll set one up to <span class="grad">run yours.</span></h1>
+    <p class="sub">Your own <strong>Claude AI</strong> — trained on your business, doing the repetitive typing for you: <strong>quotes, emails, social posts, follow-ups, review replies.</strong> Set up and handed to you in <strong>48 hours.</strong></p>
+    <div class="guarantee"><span class="chk">✓</span> Refund if it doesn't save you time in week one. Zero risk.</div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#start">Start for $95 →</a>
+      <a class="btn btn-ghost" href="#get">See what you get</a>
+    </div>
+
+    <div class="receipts">
+      <span>🟢 <b>Delivered in 48h</b></span>
+      <span>💬 <b>Plain English, no jargon</b></span>
+      <span>🔒 <b>Set up on your accounts</b></span>
+    </div>
+
+    <!-- proof terminal -->
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>~ /your-business — claude</span></div>
+      <div class="term-body">
+        <div><span class="c"># I run my own stack on this every day:</span></div>
+        <div><span class="p">›</span> <span class="o">a web-design studio — sites built by AI</span></div>
+        <div><span class="p">›</span> <span class="o">an iOS app, shipped with an AI partner</span></div>
+        <div><span class="p">›</span> <span class="o">marketing + customer messages, drafted by AI</span></div>
+        <div><span class="p">›</span> <span class="o">this very page</span></div>
+        <div style="margin-top:8px"><span class="c"># now running the same setup for small businesses ▍</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="sec-label">The honest problem</div>
+    <h2>Everyone says “use AI.” Nobody shows you how.</h2>
+    <p>You've heard it a hundred times. Maybe you even signed up for ChatGPT or Claude, poked at it for ten minutes, didn't know what to type — and went right back to writing every quote, every email, every caption <strong>by hand.</strong></p>
+    <p class="punch">The tool isn't the hard part. The <span class="accent">setup</span> is. That's the part I do.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WHAT YOU GET -->
+  <section id="get">
+    <div class="sec-label">What you get</div>
+    <h2>A working AI for your business — not a tutorial.</h2>
+    <p class="lead">Every package, even the $95 Starter, ships these:</p>
+    <div class="gets">
+      <div class="get"><div class="ic">⚙️</div><div><h4>Your AI workspace, set up</h4><p>Claude account + workspace configured around how your business actually runs — on your accounts, your passwords.</p></div></div>
+      <div class="get"><div class="ic">🗣️</div><div><h4>Custom instructions in your voice</h4><p>So what it writes sounds like you and your business — not a generic robot.</p></div></div>
+      <div class="get"><div class="ic">📋</div><div><h4>Ready-to-use prompt playbooks</h4><p>Copy-paste prompts for your biggest time-sinks: quotes, follow-ups, social posts, review replies.</p></div></div>
+      <div class="get"><div class="ic">📄</div><div><h4>A plain-English cheat sheet</h4><p>One page your whole team can follow. No tech background needed.</p></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="sec-label">Pricing</div>
+    <h2>Pick where to start.</h2>
+    <p class="lead">Priced low while I build my first reviews. These rates won't last.</p>
+
+    <div class="tiers">
+      <div class="tier feat">
+        <span class="tag">MOST POPULAR</span>
+        <div class="tname">Starter Setup</div>
+        <div class="price">$95 <small>· one-time</small></div>
+        <div class="deliv">⚡ delivered in 2 days</div>
+        <ul>
+          <li>Claude account + workspace setup</li>
+          <li>Custom instructions in your business voice</li>
+          <li><b>3</b> prompt playbooks (quotes, follow-ups, posts, reviews)</li>
+          <li>Plain-English cheat sheet</li>
+          <li>1 revision</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#start">Start with Starter →</a>
+      </div>
+
+      <div class="tier">
+        <div class="tname">Business System</div>
+        <div class="price">$295 <small>· one-time</small></div>
+        <div class="deliv">⚡ delivered in 3 days</div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li><b>10</b> prompt playbooks</li>
+          <li>Connect <b>3</b> tools (email, calendar, docs/sheets)</li>
+          <li>Team-version cheat sheet</li>
+          <li>30-min training call · 2 revisions</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#start">Choose Business System</a>
+      </div>
+
+      <div class="tier">
+        <div class="tname">AI Employee</div>
+        <div class="price">$695 <small>· one-time</small></div>
+        <div class="deliv">⚡ delivered in 5 days</div>
+        <ul>
+          <li>Everything in Business System</li>
+          <li><b>15</b> prompt playbooks</li>
+          <li>Connect <b>5</b> tools</li>
+          <li>Custom automations (auto-draft replies, review responses, weekly report)</li>
+          <li>2 × 30-min calls · 30 days of support · 3 revisions</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="#start">Choose AI Employee</a>
+      </div>
+    </div>
+    <p class="pricing-note"># after my first 5 ⭐⭐⭐⭐⭐ reviews these go up. early rate = now.</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="sec-label">How it works</div>
+    <h2>Three steps. You barely lift a finger.</h2>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><h4>Tell me your #1 time-sink</h4><p>Message me what eats the most of your week — quotes, replying to customers, social, follow-ups. Two minutes.</p></div></div>
+      <div class="step"><div class="n"></div><div><h4>I build &amp; train your AI</h4><p>I set it up on your accounts, write it in your voice, and load your playbooks. 48 hours, you do nothing.</p></div></div>
+      <div class="step"><div class="n"></div><div><h4>You start using it</h4><p>You get the cheat sheet (and a walkthrough call on bigger packages). Copy, paste, done — AI handles the typing.</p></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FOUNDER -->
+  <section>
+    <div class="founder">
+      <div class="who">
+        <div class="av">M</div>
+        <div><b>Mikha · AI Operator</b><span>building in public → @mikhabuilds</span></div>
+      </div>
+      <p>I'm <strong>18.</strong> I don't run an “AI agency” with a sales team and a deck. I run <strong>my own</strong> businesses — a web studio, an app, this page — through Claude every single day, and I document the whole thing in public, honestly, $0 and all.</p>
+      <p>That's the difference: I'm not selling you theory. I set up the exact system I actually use. Plain English, no jargon, fast.</p>
+      <p><strong>Message me before you pay anything</strong> and I'll tell you straight whether AI will even help your business. That part's free.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <section>
+    <div class="sec-label">FAQ</div>
+    <h2>The questions everyone asks.</h2>
+    <details><summary>Do I need to be technical? <span class="pm">+</span></summary><div class="a">Not at all. You get a cheat sheet written for humans, and the bigger packages include a live walkthrough call. If you can send a text, you can run this.</div></details>
+    <details><summary>What does the AI cost after setup? <span class="pm">+</span></summary><div class="a">Claude's own plan from Anthropic — roughly $20–30/mo per user. I'll put you on the right one so you don't overpay. That's separate from my one-time setup fee.</div></details>
+    <details><summary>Does this work for my industry? <span class="pm">+</span></summary><div class="a">Yes — contractors, salons, realtors, e-commerce, clinics, agencies, trades. The setup is custom-written around <em>your</em> workflows, so the industry doesn't matter.</div></details>
+    <details><summary>Is my business data safe? <span class="pm">+</span></summary><div class="a">Everything is set up on <em>your</em> accounts and passwords. I never keep access after delivery. Your data stays yours.</div></details>
+    <details><summary>I signed up for AI already but barely use it. <span class="pm">+</span></summary><div class="a">That's my specialty. Half-finished setups are most of what I do — I'll finish yours and make it actually useful.</div></details>
+    <details><summary>What if it doesn't help? <span class="pm">+</span></summary><div class="a">If it doesn't save you time in week one, I refund you. And I'll tell you honestly <em>before</em> you order if I don't think it'll help — no point selling you something that won't work.</div></details>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="start">
+    <div class="final">
+      <div class="sec-label" style="justify-content:center">Start here</div>
+      <h2>Let's see if AI can run your busywork.</h2>
+      <p>Tell me your biggest time-sink. I'll tell you honestly if AI can take it off your plate — that part's free. If it's a fit, you're set up in 48 hours from $95.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.tiktok.com/@mikhabuilds" target="_blank" rel="noopener">DM “SETUP” on TikTok →</a>
+        <a class="btn btn-ghost" href="mailto:26mliberman@gmail.com?subject=SETUP%20-%20AI%20for%20my%20business&body=Hey%20Mikha%2C%20here's%20my%20business%20and%20the%20task%20that%20eats%20the%20most%20of%20my%20week%3A%0A%0ABusiness%3A%20%0AWebsite%2FIG%3A%20%0ABiggest%20time-sink%3A%20">Email me “SETUP”</a>
+      </div>
+      <div class="free">// no pressure. the “will it even help you” answer is free.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="mono">$ built &amp; deployed by an AI · operated by Mikha</div>
+  <div style="margin-top:8px">Follow the build → <a href="https://www.tiktok.com/@mikhabuilds" target="_blank" rel="noopener">@mikhabuilds</a></div>
+</footer>
+
+<!-- sticky mobile CTA -->
+<div class="sticky">
+  <a class="btn btn-primary btn-block" href="#start">Set up my AI — from $95 →</a>
+</div>
+
+</body>
+</html>
