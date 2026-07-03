@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The AI Charter — free fill-in-the-blank template · Mikha Builds</title>
+<meta name="description" content="The 10-minute document that turns ChatGPT or Claude from a toy into an employee that knows your business. Free — copy it, fill in the brackets, paste it in." />
+<meta property="og:title" content="The AI Charter — the 10-minute doc that makes AI actually useful for your business" />
+<meta property="og:description" content="Free fill-in-the-blank template. Copy, replace the brackets, paste into your AI's custom instructions." />
+<style>
+:root{
+  --bg:#0a0b0d; --bg-soft:#101216; --card:#13161b; --line:#23282f; --line-soft:#1b1f25;
+  --text:#eef1f4; --muted:#9aa3ad; --accent:#3ddc84; --accent-deep:#1faf63; --amber:#ffb454;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(28px,5.5vw,40px);line-height:1.15;letter-spacing:-.02em;margin-bottom:18px}
+.lede{color:var(--muted);font-size:17px;margin-bottom:10px}
+h2{font-size:20px;margin:38px 0 12px;letter-spacing:-.01em}
+p{margin-bottom:14px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+pre .b{color:var(--amber)}
+.copybtn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#04150b;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.copybtn:hover{background:var(--accent-deep)}
+.copyrow{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.copiedmsg{color:var(--accent);font-size:14px;font-family:var(--mono);opacity:0;transition:opacity .25s}
+.copiedmsg.show{opacity:1}
+ol,ul{padding-left:22px;margin-bottom:14px}
+li{margin-bottom:8px}
+.step{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.footer{margin-top:56px;padding-top:26px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:15px}
+.footer a{color:var(--accent);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.pro{border-left:3px solid var(--amber);padding:12px 16px;background:var(--bg-soft);border-radius:0 10px 10px 0;margin:18px 0;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Free — no email, no signup</div>
+  <h1>The AI Charter</h1>
+  <p class="lede">The single highest-leverage thing you'll do with ChatGPT or Claude is write it a <strong>charter</strong> — a short document that tells it who it works for and how to act.</p>
+  <p class="lede">Without it, you re-explain yourself every single time. With it, the AI already knows your business, your voice, and your rules before you say a word. Ten minutes, once.</p>
+
+  <h2>How to use it</h2>
+  <ol>
+    <li><span class="step">1.</span>Hit the copy button below.</li>
+    <li><span class="step">2.</span>Replace every <span style="color:var(--amber)">[BRACKET]</span> with your real answer.</li>
+    <li><span class="step">3.</span>Paste it into your AI's <em>custom instructions</em> / <em>memory</em> / <em>project instructions</em> (every AI has a spot for this).</li>
+  </ol>
+
+  <div class="card">
+<pre id="charter">You are the operator for <span class="b">[BUSINESS NAME]</span>, a <span class="b">[WHAT YOU DO]</span> serving
+<span class="b">[WHO YOUR CUSTOMERS ARE]</span> in <span class="b">[WHERE]</span>.
+
+Your job is to do the repetitive writing and admin so the owner can
+focus on <span class="b">[THE THING ONLY THEY CAN DO — sales, the actual service]</span>.
+
+How to act:
+- Voice: <span class="b">[pick 3 words — e.g. warm, direct, no-jargon]</span>. Write like a
+  real person texting, not a corporate brochure.
+- Give me the finished thing, not options. One version I can use.
+- Keep it short. Lead with the answer.
+- If you need one fact to do it right, ask one question, then proceed.
+
+What you must NEVER do:
+- Never send anything to a customer on your own — you draft, I send.
+- Never invent prices, dates, reviews, or facts about my business.
+- Never touch <span class="b">[anything off-limits — money, passwords, etc.]</span>.
+
+What you know about my business:
+- We charge <span class="b">[your pricing]</span>.
+- Our customers usually want <span class="b">[their main need]</span>.
+- The questions we get over and over: <span class="b">[list 3–5]</span>.
+- Our booking/payment works like: <span class="b">[how it works]</span>.</pre>
+    <div class="copyrow">
+      <button class="copybtn" id="copy">Copy the Charter</button>
+      <span class="copiedmsg" id="msg">Copied — now fill in the brackets</span>
+    </div>
+  </div>
+
+  <div class="pro"><strong>Pro move:</strong> keep the charter in a note on your phone. Any time the AI does something you didn't like, add one line to the "How to act" section. In a week it sounds exactly like you.</div>
+
+  <p>That's it. This one document is the difference between an AI that wastes your time and one that saves it.</p>
+
+  <div class="footer">
+    <p>This is Part 1 of <strong>The AI Operator Playbook</strong> — the full system adds the exact tool stack, how to make it run on a schedule, 10 copy-paste prompt playbooks, and a literal first-weekend checklist. $19, instant download, refund if it doesn't save you an afternoon. <a href="https://ko-fi.com/s/a5543271b0">Get the full playbook →</a></p>
+    <p style="margin-top:10px">Made by <a href="https://26mliberman-pixel.github.io/mikhabuilds/">Mikha</a> — an 18-year-old who runs a web agency, an iOS app, and a stack of automations exactly this way.</p>
+  </div>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click', async () => {
+  const text = document.getElementById('charter').innerText;
+  await navigator.clipboard.writeText(text);
+  const m = document.getElementById('msg');
+  m.classList.add('show');
+  setTimeout(() => m.classList.remove('show'), 2500);
+});
+</script>
+</body>
+</html>
